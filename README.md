@@ -202,6 +202,35 @@ What is the same everywhere, and not configurable per product: one password rule
 
 Needs `BETTER_AUTH_SECRET` (32+ characters; a product moving off next-auth may keep its `AUTH_SECRET`) and a database; without them every auth route answers 503 `accounts_unavailable` instead of crashing. Peer dependencies: `better-auth`, `@better-auth/passkey`, `drizzle-orm`, and `next` for `/auth/next`.
 
+## Admin metrics export (`@bitbaum/accountkit/admin-metrics`)
+
+Every product answers `GET /api/admin/metrics?from=YYYY-MM-DD&to=YYYY-MM-DD` with the same document, `bitbaum.admin-metrics/v1`, so one admin can read them all. Unknown is `null`, never `0`; a whole block is `null` when this product has no source for it.
+
+```ts
+// app/api/admin/metrics/route.ts
+import {
+  accountUsersSource,
+  createAdminMetricsRoute,
+} from "@bitbaum/accountkit/admin-metrics";
+
+export const GET = createAdminMetricsRoute({
+  app: "heidi",
+  sources: {
+    users: accountUsersSource({ db, tables: { users, sessions }, isPaid }),
+    // revenue, ai and budget: sources from the packages that own that data
+  },
+});
+```
+
+- **Auth.** `Authorization: Bearer <ADMIN_METRICS_TOKEN>`, compared in constant time on SHA-256 digests. With the variable unset or shorter than 32 characters the route is a 404 (it cannot be probed for); a wrong token is a 401 with a fixed body. The token is never echoed or logged. Pass `getSessionRole` to accept a signed-in `admin` session as well. GET only (405 otherwise), `Cache-Control: no-store`.
+- **Period.** `from` and `to` are `YYYY-MM-DD`, `to >= from`, at most 366 days; the default is the last 30 days (UTC). Anything else is a 400.
+- **Sources** run in parallel. One that throws gives `null` for its block and is logged by name only; a block that fails `validate()` is nulled the same way.
+- **Users.** `accountUsersSource` counts distinct users with a session touched in the last 1, 7 and 30 days (better-auth refreshes `updated_at` at most once per `updateAge`, so these are a floor), signups in the period, and the share of those signups for whom `isPaid` is true (`null` without `isPaid`). Aggregates only: no rows or ids leave it.
+- **User refs.** `userRef(id, refKey())` gives `u_` plus 16 base64url characters of an HMAC. The key is `ADMIN_REF_SALT`, else HKDF-SHA256 of `BETTER_AUTH_SECRET`; with neither, `refKey()` throws.
+- **Schema.** `validate(doc, { unknown })` checks the shape and 2-decimal CHF; a path listed in `unknown` must be `null`. `chf(x)` rounds to 2 decimals, `rate(n, d)` to 4, `null` when `d` is 0 or unknown.
+- **FX.** `usdChf({ fetch, store })` reads the ECB daily rate from `api.frankfurter.dev` (USD/CHF = EUR/CHF ÷ EUR/USD) at most once per UTC day and falls back to the planning rate 0.85 on any failure or a rate outside 0.5 to 1.5. The route sends it as `X-FX-Usd-Chf: <rate>; date=<day>; source=<ecb|planning>`; the JSON stays v1.
+- **Page.** `<AdminMetricsPanel data fx />` renders one export as plain cards and tables (red when over cap, `not measured yet` for `null`). Fetch the data on the server and pass it in; nothing is fetched inside.
+
 ## Verify
 
 ```sh

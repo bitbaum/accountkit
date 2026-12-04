@@ -6,6 +6,12 @@ records, not claims that this file existed at release time.
 
 ## Unreleased
 
+### 2026-12-04: the admin metrics export core (PSAS-19)
+
+- New subpath `@bitbaum/accountkit/admin-metrics`: the `bitbaum.admin-metrics/v1` types, `validate()`, `chf()`, `rate()`; `createAdminMetricsRoute()` (bearer token in constant time, 404 when unset, period parsing, `no-store`, sources in parallel, a failing source becomes `null`); `accountUsersSource()` over the accountkit tables; `userRef()` and `refKey()`; `usdChf()` (ECB daily rate, once per UTC day, planning fallback 0.85) with the `X-FX-Usd-Chf` header; and `<AdminMetricsPanel>`.
+- Unknown is `null`, never `0`. No fields were added to v1. Revenue, AI cost and budget sources belong to paykit and ai-kit.
+- Version 0.36.0. Tests: `test/admin-metrics.test.js`, `test/admin-metrics-users.test.js`.
+
 ### 2026-11-14: a text action is centred in any form layout
 
 - `.acct-auth-text-action` is a full-width flex row with its words centred. As an inline box it sat at the left edge in a product whose form is a plain block stack (Loki's sign-in, live 2026-11-14), while the demo's grid centred it.

@@ -1,0 +1,65 @@
+{
+  "_example": true,
+  "_note": "EXAMPLE DATA for tests only. Not real Heidi numbers.",
+  "schema": "bitbaum.admin-metrics/v1",
+  "app": "heidi",
+  "generated_at": "2026-12-04T17:00:00+01:00",
+  "currency": "CHF",
+  "period": { "from": "2026-11-04", "to": "2026-12-04" },
+  "users": {
+    "active_1d": 3,
+    "active_7d": 12,
+    "active_30d": 40,
+    "signups": 25,
+    "signup_to_paid_rate": 0.08
+  },
+  "revenue": {
+    "customers_by_plan": { "heidi_30": 2, "heidi_365": 1 },
+    "mrr_gross": 24.58,
+    "mrr_net": 22.96,
+    "stripe_fees": 1.62,
+    "refunds": 0,
+    "churned_customers": 0,
+    "churn_rate": null
+  },
+  "ai_cost": {
+    "total": 1.1,
+    "by_plan": {
+      "heidi_30": {
+        "cost": 0.8,
+        "users": 2,
+        "pct_of_price": 4.4,
+        "over_cap": false
+      },
+      "free": {
+        "cost": 0.3,
+        "users": 37,
+        "pct_of_price": null,
+        "over_cap": false
+      }
+    },
+    "over_allowance": []
+  },
+  "reliability": {
+    "by_provider": {
+      "groq": {
+        "calls": 300,
+        "failures": 30,
+        "rate_limited": 28,
+        "fallback_used": 30
+      },
+      "openrouter": {
+        "calls": 30,
+        "failures": 6,
+        "rate_limited": 6,
+        "fallback_used": 0
+      }
+    }
+  },
+  "budget": {
+    "rule": "max(10, 0.30 * revenue_30d)",
+    "limit": 10,
+    "spent_30d": 1.1,
+    "openrouter": { "balance": 10.35, "limit": 2 }
+  }
+}
