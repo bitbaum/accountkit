@@ -61,3 +61,5 @@ Read the README and existing tests before changing a public contract. Run
 `pnpm run verify`. Authentication changes must retain real database lifecycle
 coverage and consumer/browser journey coverage where the affected integration
 is exercised. Do not move or rewrite published tags.
+
+Connected AI prerequisite: [checkpoint](docs/handoffs/2026-12-08-connected-ai.md).
