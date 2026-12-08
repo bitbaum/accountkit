@@ -520,3 +520,41 @@ rule is stricter, for example staff on 8 hours.
 A used password-reset link verifies the address it was sent to, unless the
 account's address changed after it was sent. Recovery therefore leaves an
 imported or invited account with a usable sign-in when mail is configured.
+
+### Product management and account deletion
+
+`@bitbaum/accountkit/auth/managers` exports `createManagers`, the shared
+back-office roles, single-use invitations, revocation and access history.
+Supply a parameterized `run(text, params)` function and add
+`createManagerTables()` from `auth/schema` to the product schema. Prefixed
+products use `createManagerTables("auth_")` and `managerTableNames("auth_")`.
+The host authenticates the actor; mutations recheck its current database role.
+Bootstrap policy and migrations remain product-owned. `makeAdmin` is only for
+a trusted deploy/verified owner flow, never a user-id-bearing public request.
+
+`AccountPanel` accepts `deletedPath` for a deletion confirmation destination;
+signing out still goes to `homePath`. Without it deletion uses `homePath` too.
+These contracts preserve the previously published 0.35 behavior.
+
+### Resource-bound access tokens
+
+`@bitbaum/accountkit/auth/resource-token` exports
+`createResourceTokenVerifier({ issuer, audience, jwksUrl })`. Create it once per
+process with trusted server configuration, then await its result for a bearer
+token. It accepts RS256 signatures for the exact configured issuer/resource,
+requires an expiry, subject and OAuth `client_id`, and returns only those
+verified identity fields plus granted scopes. Empty scopes grant nothing.
+JWKS uses HTTPS, a five-second timeout, caching and a refetch cooldown.
+
+A refusal is `{ ok: false }`; issuer/key-service failures throw, so an HTTP host
+can return an availability error rather than sending a person through login
+again. Never log bearer tokens or raw issuer errors. `verifyResourceAccessToken`
+also accepts an injected key resolver and clock for isolated integration tests.
+
+Verification is authentication, not a spending permission. The host must map
+`subject` through its explicit identity link, require the needed scope, and
+check an active grant for that `clientId`, connection and model on every call.
+It must reserve the call's budget before provider access. Ordinary login
+credentials, email matches and a different resource's token confer no access.
+The verifier does not provision accounts, copy provider keys, grant scopes or
+replace the application's authorization and revocation checks.
