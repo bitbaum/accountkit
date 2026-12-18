@@ -34,11 +34,11 @@ importers:
         specifier: ^1.7.10
         version: 1.7.21(@better-auth/core@1.7.21(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.12)(kysely@0.29.6)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.21(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@electric-sql/pglite@0.5.16)(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1))(next@16.4.6(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(pg@8.23.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(better-call@1.4.5(zod@4.6.7))(nanostores@1.5.5)
       '@bitbaum/design-tokens':
-        specifier: ^1.7.1
-        version: 1.7.1
+        specifier: ^1.9.1
+        version: 1.9.1
       '@bitbaum/mail-kit':
-        specifier: 0.4.0
-        version: 0.4.0
+        specifier: 0.4.1
+        version: 0.4.1
       '@electric-sql/pglite':
         specifier: ^0.5.10
         version: 0.5.16
@@ -205,13 +205,13 @@ packages:
   '@better-fetch/fetch@1.3.3':
     resolution: {integrity: sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg==}
 
-  '@bitbaum/design-tokens@1.7.1':
-    resolution: {integrity: sha512-ejJOZyaN043LTTXkokpCR8kwU6wBt4SNxepUY0cnFX/1ilZRdZwkxnB+vlSlz75DtrMc1pF3KjyOt8C3o5rIqA==}
+  '@bitbaum/design-tokens@1.9.1':
+    resolution: {integrity: sha512-A+75hdBQG2os6uo9WQBJ6pY2PhBQNQIH2VvJZe3Gbj/R6/Lb1JXDoFyJwMrsmDlzaoZGC5orzx5s63UYrj6vFQ==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@bitbaum/mail-kit@0.4.0':
-    resolution: {integrity: sha512-2v44Etn6iToxQfwspoQS9cURRlqHjEo5stpmip0Fe/c6ObgzHoP4eTP1sG0pXv2FGEYkQ+X8KrJqwNj1tuUonA==}
+  '@bitbaum/mail-kit@0.4.1':
+    resolution: {integrity: sha512-41a6mch5ha8Rt+T/ayCm+xiPwmoFW5FbeIXrP/sSm4HqgZ5SBDNS19qKpk4tFxF4mcSla7+6p0lgw/XhM9fz7w==}
     engines: {node: '>=20'}
     peerDependencies:
       nodemailer: '>=6.9.0'
@@ -1932,9 +1932,9 @@ snapshots:
 
   '@better-fetch/fetch@1.3.3': {}
 
-  '@bitbaum/design-tokens@1.7.1': {}
+  '@bitbaum/design-tokens@1.9.1': {}
 
-  '@bitbaum/mail-kit@0.4.0': {}
+  '@bitbaum/mail-kit@0.4.1': {}
 
   '@cacheable/memory@2.2.0':
     dependencies:
